@@ -25,5 +25,5 @@ window.AFTERGLOWS_CONFIG = {
   signupApi: "/api",
   signupUrl: "",
   contactEmail: "",
-  privacyUrl: "",
+  privacyUrl: "/privacy",
 };
