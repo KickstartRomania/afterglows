@@ -1,6 +1,6 @@
 {
   // Worker for afterglows.eu (deployed by Workers Builds with `npx wrangler deploy`).
-  // src/worker.js handles /api/* (signup forms); everything else is served from ./public.
+  // src/worker.js handles /api/* (signup forms) and video ranges under /media/*; everything else is served from ./public.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "afterglows",
   "main": "src/worker.js",
@@ -9,7 +9,7 @@
     "directory": "./public",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/media/*"]
   },
   // Signups database (D1, EU). Tables come from db/schema.sql; forms stay hidden until they exist.
   "d1_databases": [
