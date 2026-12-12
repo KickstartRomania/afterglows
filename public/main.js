@@ -12,50 +12,75 @@
     catch (e) { return false; }
   }
 
-  /* ---------- Demo media ---------- */
-  var frame = $(".media-frame");
-  var still = $(".media-still");
-  var demoCta = $("#demo-cta");
-  var demoSection = $("#demo");
+  /* ---------- Ambient loops (muted, decorative) ---------- */
+  var reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  var saveData = navigator.connection && navigator.connection.saveData;
+  var ambients = $$("video[data-ambient]");
 
-  if (demo.poster && still && still.getAttribute("src") !== demo.poster) {
-    still.removeAttribute("srcset");
-    still.src = demo.poster;
+  function loadAmbient(v) {
+    if (v.dataset.loaded) return;
+    v.dataset.loaded = "1";
+    Array.prototype.forEach.call(v.querySelectorAll("source[data-src]"), function (s) { s.src = s.dataset.src; });
+    v.load();
+  }
+  function playAmbient(v) {
+    loadAmbient(v);
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { /* autoplay refused: the poster stays */ });
   }
 
-  if (demo.video && isHttpUrl(demo.video) && frame) {
+  if (ambients.length && !reduceMotion.matches && !saveData) {
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) playAmbient(e.target); else if (!e.target.paused) e.target.pause();
+        });
+      }, { threshold: 0.25 });
+      ambients.forEach(function (v) { io.observe(v); });
+    } else {
+      ambients.forEach(playAmbient);
+    }
+  }
+
+  /* ---------- Full demo (60 s with sound) in a dialog ---------- */
+  var demoCta = $("#demo-cta");
+  var player = $("#demo-player");
+  var playerVideo = player && player.querySelector("video");
+  var demoOpeners = $$("[data-demo-open]");
+  var smoothScroll = function () { return reduceMotion.matches ? "auto" : "smooth"; };
+
+  if (demo.video && isHttpUrl(demo.video) && player && player.showModal) {
     body.setAttribute("data-demo", "video");
-    demoCta.querySelector("span").textContent = "Watch the demo";
+    if (demoCta) demoOpeners.push(demoCta);
 
-    var video = document.createElement("video");
-    video.preload = "none";
-    video.playsInline = true;
-    video.setAttribute("playsinline", "");
-    video.poster = demo.poster || (still && still.currentSrc) || "";
-    video.setAttribute("aria-label", "Afterglows City scene demo");
-    video.src = demo.video;
-
-    var start = document.createElement("button");
-    start.type = "button";
-    start.className = "video-start";
-    start.setAttribute("aria-label", "Play the City scene demo");
-    start.innerHTML = '<span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13L14 8z"/></svg></span>';
-
-    if (still) still.replaceWith(video); else frame.prepend(video);
-    frame.appendChild(start);
-
-    var play = function () {
-      video.controls = true;
-      start.hidden = true;
-      var p = video.play();
-      if (p && p.catch) p.catch(function () { /* autoplay blocked: controls are visible */ });
-      video.focus();
+    var openDemo = function (e) {
+      if (e) e.preventDefault();
+      if (!playerVideo.getAttribute("src")) {
+        if (demo.poster) playerVideo.poster = demo.poster;
+        playerVideo.src = demo.video;
+      }
+      ambients.forEach(function (v) { v.pause(); });
+      player.showModal();
+      var p = playerVideo.play();
+      if (p && p.catch) p.catch(function () { /* blocked: controls are visible */ });
     };
-    start.addEventListener("click", play);
-    demoCta.addEventListener("click", function (e) {
+    demoOpeners.forEach(function (el) { el.addEventListener("click", openDemo); });
+
+    player.addEventListener("close", function () {
+      playerVideo.pause();
+      if (reduceMotion.matches || saveData) return;
+      ambients.forEach(function (v) {
+        var r = v.getBoundingClientRect();
+        if (v.dataset.loaded && r.bottom > 0 && r.top < innerHeight) playAmbient(v);
+      });
+    });
+    player.addEventListener("click", function (e) { if (e.target === player) player.close(); });
+  } else {
+    demoOpeners.forEach(function (el) { el.hidden = true; });
+    if (demoCta) demoCta.addEventListener("click", function (e) {
       e.preventDefault();
-      demoSection.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
-      play();
+      var target = $("#demo");
+      if (target) target.scrollIntoView({ behavior: smoothScroll(), block: "center" });
     });
   }
 

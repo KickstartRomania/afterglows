@@ -2,8 +2,9 @@
  * Afterglows site settings. Edit this file only to swap the demo or signup.
  *
  * DEMO
- *   video:  URL of the cleared City footage (MP4/WebM). Leave "" to show the still.
- *   poster: Image shown before playback, and the still used when there is no video.
+ *   video:  The full 60 s City demo with sound, opened by "See the City scene" in a player.
+ *           A same-site path (/media/...) or a full URL (e.g. an R2 bucket). Leave "" to hide the player.
+ *   poster: Image shown in the player before playback.
  *
  * SIGNUP
  *   signupApi:  Where the forms talk to the Worker (src/worker.js). "/api" by default.
@@ -19,8 +20,8 @@
  */
 window.AFTERGLOWS_CONFIG = {
   demo: {
-    video: "",
-    poster: "/assets/city-concept.jpg",
+    video: "/media/city-demo-1080p.mp4",
+    poster: "/media/city-demo-poster.jpg",
   },
   signupApi: "/api",
   signupUrl: "",
