@@ -80,4 +80,4 @@ Every push to `main` deploys to afterglows.eu. Other branches get preview URLs.
 
 ## Public copy guardrails
 
-Afterglows is an early Mac prototype. Public copy sticks to live audio and 3D visuals. Don't mention in-app AI scene generation, lasers, clip switching or projection mapping until they are real.
+Public copy follows the elevator pitch (2026-12-12): a stage that directs itself. It listens to the mixer, picks a new 3D scene per song, cuts and fires effects on the beat, and shows on screens, projected walls (corner pin, grid warp, masks), or both. Runs in the browser on macOS and Linux, Windows on the way. Don't mention in-app AI scene generation or lasers until they are real.
