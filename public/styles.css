@@ -3,8 +3,8 @@
  * axes: dark/display-condensed/warm · posture: restrained · contrast: pass · fold: pass · imagery: the user's City concept still, no library photos · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S3 R4 V4 · weakest: S (only one real picture), so the City section is set in type at display size instead of a second frame */
 /* Hallmark · waive 72 · 48px button box, 8px block padding, 1px border · Barlow Condensed caps sit high in the line box, so the pilot buttons read centred */
-@import url("./tokens.css");
-@import url("./base.css");
+@import url("./tokens.css?v=city3");
+@import url("./base.css?v=city3");
 
 /* ===== Fonts (self-hosted, OFL): Barlow Condensed 800, Inter 400 and 600 ===== */
 @font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 800; font-display: swap;
@@ -366,4 +366,13 @@ body[data-demo="video"] .media-label { display: block; }
   .mood-strip { grid-template-columns: minmax(0, 1fr); }
   .pilot-action { padding: var(--space-lg) var(--space-md); }
   .media-frame { height: auto; aspect-ratio: 4 / 5; }
+}
+
+/* Hero headline: two speed-line cuts through the lowercase, like the cuts in the logo wordmark.
+   Positions are per line (line-height 0.92em): Barlow Condensed's x-height sits 0.336–0.857em down the line box,
+   and the logo cuts it at about 32–38% and 59–64%. */
+.hero h1 {
+  --cut: transparent; text-shadow: none;
+  -webkit-mask-image: repeating-linear-gradient(180deg, #000 0 0.5em, var(--cut) 0.5em 0.536em, #000 0.536em 0.64em, var(--cut) 0.64em 0.676em, #000 0.676em 0.92em);
+          mask-image: repeating-linear-gradient(180deg, #000 0 0.5em, var(--cut) 0.5em 0.536em, #000 0.536em 0.64em, var(--cut) 0.64em 0.676em, #000 0.676em 0.92em);
 }

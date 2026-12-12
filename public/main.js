@@ -24,15 +24,20 @@
     v.load();
   }
   function playAmbient(v) {
+    v.muted = true; v.defaultMuted = true; v.playsInline = true;
     loadAmbient(v);
     var p = v.play();
-    if (p && p.catch) p.catch(function () { /* autoplay refused: the poster stays */ });
+    if (p && p.catch) p.catch(function () {
+      /* Not ready yet or refused: try again once data arrives; if still refused, the poster stays */
+      v.addEventListener("canplay", function () { if (v.dataset.visible === "1") { var q = v.play(); if (q && q.catch) q.catch(function () {}); } }, { once: true });
+    });
   }
 
   if (ambients.length && !reduceMotion.matches && !saveData) {
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
+          e.target.dataset.visible = e.isIntersecting ? "1" : "0";
           if (e.isIntersecting) playAmbient(e.target); else if (!e.target.paused) e.target.pause();
         });
       }, { threshold: 0.25 });
