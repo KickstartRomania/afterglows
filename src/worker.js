@@ -148,10 +148,44 @@ async function api(request, env, url) {
   }
 }
 
+/**
+ * Videos need byte-range responses: Safari will not play a <video> whose server answers a
+ * Range request with the whole file (200) instead of the slice (206). Static assets ignore
+ * Range, so /media/*.mp4|webm come through here and get sliced from the full asset.
+ */
+async function media(request, env) {
+  const range = request.headers.get("Range");
+  const res = await env.ASSETS.fetch(request);
+  const headers = new Headers(res.headers);
+  headers.set("Accept-Ranges", "bytes");
+  if (!range || res.status !== 200) return new Response(res.body, { status: res.status, headers });
+
+  const buf = await res.arrayBuffer();
+  const size = buf.byteLength;
+  const m = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+  let start, end;
+  if (m && m[1] !== "") {
+    start = Number(m[1]);
+    end = m[2] !== "" ? Math.min(Number(m[2]), size - 1) : size - 1;
+  } else if (m && m[2] !== "") {
+    start = Math.max(size - Number(m[2]), 0); // suffix range: last N bytes
+    end = size - 1;
+  }
+  if (start === undefined || start > end || start >= size) {
+    headers.set("Content-Range", `bytes */${size}`);
+    headers.delete("Content-Length");
+    return new Response(null, { status: 416, headers });
+  }
+  headers.set("Content-Range", `bytes ${start}-${end}/${size}`);
+  headers.set("Content-Length", String(end - start + 1));
+  return new Response(request.method === "HEAD" ? null : buf.slice(start, end + 1), { status: 206, headers });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname.startsWith("/api/")) return api(request, env, url);
+    if (url.pathname.startsWith("/media/") && /\.(mp4|webm)$/.test(url.pathname)) return media(request, env);
     return env.ASSETS.fetch(request);
   },
 };
