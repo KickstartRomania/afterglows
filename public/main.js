@@ -186,7 +186,7 @@
             linkBox.hidden = true;
             pilotForm.hidden = false;
             setJoinTarget(pilotForm.querySelector("input, select, textarea"));
-            wireForm(pilotForm, api + "/pilot", $("#form-success"), "Join the pilot");
+            wireForm(pilotForm, api + "/pilot", $("#form-success"), "Get free access");
           } else {
             showPending();
           }

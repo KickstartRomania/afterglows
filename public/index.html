@@ -123,46 +123,50 @@
     <section class="pilot" id="pilot" aria-labelledby="pilot-title" tabindex="-1">
       <div class="container pilot-grid">
         <div class="pilot-intro">
-          <h2 id="pilot-title">Try Afterglows with your set.</h2>
+          <h2 id="pilot-title">Free visuals for your next gig.</h2>
+          <p class="lead pilot-lead">Get free access to Afterglows and run live 3D visuals that react to your set.</p>
           <dl class="pilot-facts">
-            <div><dt>Who</dt><dd>We’re looking for DJs in Bucharest who play clubs, small events, or private gigs.</dd></div>
-            <div><dt>What we ask</dt><dd>Tell us how you handle visuals today and where you’d want to try Afterglows.</dd></div>
-            <div><dt>What happens next</dt><dd>We’ll use your contact details to follow up about an interview or a pilot session.</dd></div>
+            <div><dt>Who it’s for</dt><dd>DJs in Bucharest who play clubs, bars, events, or private parties.</dd></div>
+            <div><dt>What you get</dt><dd>Free access to Afterglows for your next gig, with our help setting it up.</dd></div>
+            <div><dt>What we ask</dt><dd>A few details about your gigs, and a short chat afterwards about how it went.</dd></div>
+            <div><dt>What happens next</dt><dd>We’ll get in touch to plan your gig.</dd></div>
           </dl>
         </div>
 
         <div class="pilot-action">
           <!-- Shown until the pilot form has storage ready, or when config.signupUrl is set -->
           <div class="pilot-link">
-            <a class="btn btn-primary btn-lg" href="#pilot" id="pilot-button" data-join>Join the pilot</a>
+            <a class="btn btn-primary btn-lg" href="#pilot" id="pilot-button" data-join>Get free access</a>
             <p class="pending-note" id="pending-note" role="status">
               <span class="dot" aria-hidden="true"></span>
-              Pilot signup is being set up. Check back soon.
+              Signup is being set up. Check back soon.
             </p>
           </div>
 
           <!-- Shown when /api/status reports the pilot table is ready -->
           <form class="pilot-form" id="pilot-form" hidden novalidate>
-            <div class="field">
-              <label for="f-name">Name or DJ name</label>
-              <input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required>
-            </div>
+            <p class="field-hint">All fields are required.</p>
             <div class="field-row">
               <div class="field">
-                <label for="f-email">Email</label>
-                <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" data-one-of="reach">
+                <label for="f-name">Name or DJ name</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required>
               </div>
-              <div class="field">
-                <label for="f-social">Instagram or other link</label>
-                <input id="f-social" name="social" type="text" maxlength="300" placeholder="@handle or a link" data-one-of="reach">
-              </div>
-            </div>
-            <p class="field-hint" id="reach-hint">Give us an email, a social link, or both.</p>
-            <div class="field-row">
               <div class="field">
                 <label for="f-city">City</label>
                 <input id="f-city" name="city" type="text" autocomplete="address-level2" maxlength="80" value="Bucharest" required>
               </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-email">Email</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" required>
+              </div>
+              <div class="field">
+                <label for="f-social">Instagram or other link</label>
+                <input id="f-social" name="social" type="text" maxlength="300" placeholder="@handle or a link" required>
+              </div>
+            </div>
+            <div class="field-row">
               <div class="field">
                 <label for="f-gig">Where you usually play</label>
                 <select id="f-gig" name="gig_type" required>
@@ -175,10 +179,20 @@
                   <option>Other</option>
                 </select>
               </div>
+              <div class="field">
+                <label for="f-crowd">Typical crowd size</label>
+                <select id="f-crowd" name="crowd_size" required>
+                  <option value="">Choose one</option>
+                  <option>Under 50</option>
+                  <option>50 to 200</option>
+                  <option>200 to 500</option>
+                  <option>500+</option>
+                </select>
+              </div>
             </div>
             <fieldset class="field" data-group-required>
               <legend>Music style <span class="optional">(pick all that apply)</span></legend>
-              <div class="choices">
+              <div class="choices choices-compact">
                 <label><input type="checkbox" name="music_style" value="House"> House</label>
                 <label><input type="checkbox" name="music_style" value="Techno"> Techno</label>
                 <label><input type="checkbox" name="music_style" value="Melodic / Progressive"> Melodic / Progressive</label>
@@ -189,26 +203,16 @@
               </div>
             </fieldset>
             <div class="field">
-              <label for="f-crowd">Typical crowd size <span class="optional">(optional)</span></label>
-              <select id="f-crowd" name="crowd_size">
-                <option value="">Choose one</option>
-                <option>Under 50</option>
-                <option>50 to 200</option>
-                <option>200 to 500</option>
-                <option>500+</option>
-              </select>
+              <label for="f-visuals">How do you handle visuals today?</label>
+              <textarea id="f-visuals" name="visuals_today" rows="2" maxlength="500" placeholder="No visuals, the venue runs them, a VJ, loops on a screen…" required></textarea>
             </div>
-            <div class="field">
-              <label for="f-visuals">How do you handle visuals today? <span class="optional">(optional)</span></label>
-              <textarea id="f-visuals" name="visuals_today" rows="3" maxlength="500" placeholder="No visuals, the venue runs them, a VJ, loops on a screen…"></textarea>
-            </div>
-            <label class="consent"><input type="checkbox" name="consent" value="yes" required> You can contact me about an interview or a pilot session. <a href="/privacy">Privacy</a></label>
+            <label class="consent"><input type="checkbox" name="consent" value="yes" required> <span>You can contact me to set up Afterglows for my gig. <a href="/privacy">Privacy</a></span></label>
             <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
             <p class="form-error" role="alert" hidden></p>
-            <button class="btn btn-primary btn-lg" type="submit">Join the pilot</button>
+            <button class="btn btn-primary btn-lg" type="submit">Get free access</button>
           </form>
 
-          <p class="form-success" id="form-success" role="status" tabindex="-1" hidden>Thanks. We’ll be in touch about the pilot.</p>
+          <p class="form-success" id="form-success" role="status" tabindex="-1" hidden>Thanks. We’ll be in touch to plan your gig.</p>
         </div>
       </div>
     </section>
@@ -225,7 +229,7 @@
               <input id="n-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
               <button class="btn btn-primary" type="submit">Subscribe</button>
             </div>
-            <label class="consent"><input type="checkbox" name="consent" value="yes" required> Email me Afterglows updates. I can unsubscribe at any time. <a href="/privacy">Privacy</a></label>
+            <label class="consent"><input type="checkbox" name="consent" value="yes" required> <span>Email me Afterglows updates. I can unsubscribe at any time. <a href="/privacy">Privacy</a></span></label>
             <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
             <p class="form-error" role="alert" hidden></p>
           </form>

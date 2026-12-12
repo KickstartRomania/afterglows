@@ -96,12 +96,11 @@ async function pilot(data, request, env) {
     visuals_today: clean(data.visuals_today, 500),
   };
 
-  const missing = ["name", "city", "gig_type", "music_style"].filter((k) => !row[k]);
-  if (!row.email && !row.social) missing.push("email_or_social");
+  const missing = ["name", "email", "social", "city", "gig_type", "music_style", "crowd_size", "visuals_today"].filter((k) => !row[k]);
   if (data.consent !== "yes") missing.push("consent");
   if (missing.length) return json(400, { ok: false, error: "missing fields", fields: missing });
-  if (row.email && !EMAIL_RE.test(row.email)) return json(400, { ok: false, error: "invalid email", fields: ["email"] });
-  if (!GIG_TYPES.includes(row.gig_type) || (row.crowd_size && !CROWD_SIZES.includes(row.crowd_size))) {
+  if (!EMAIL_RE.test(row.email)) return json(400, { ok: false, error: "invalid email", fields: ["email"] });
+  if (!GIG_TYPES.includes(row.gig_type) || !CROWD_SIZES.includes(row.crowd_size)) {
     return json(400, { ok: false, error: "invalid choice" });
   }
 
@@ -109,8 +108,8 @@ async function pilot(data, request, env) {
     `INSERT INTO pilot_signups (name, email, social, city, gig_type, music_style, crowd_size, visuals_today, source)
      VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)`
   )
-    .bind(row.name, row.email || null, row.social || null, row.city, row.gig_type, row.music_style,
-          row.crowd_size || null, row.visuals_today || null, source(request))
+    .bind(row.name, row.email, row.social, row.city, row.gig_type, row.music_style,
+          row.crowd_size, row.visuals_today, source(request))
     .run();
   return json(201, { ok: true });
 }
