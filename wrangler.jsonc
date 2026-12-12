@@ -1,0 +1,10 @@
+{
+  // Static-assets Worker for afterglows.eu (deployed by Workers Builds with `npx wrangler deploy`).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "afterglows",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}

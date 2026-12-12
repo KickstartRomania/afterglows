@@ -68,12 +68,9 @@ With both empty the page runs in preview mode and shows "Pilot signup is being s
 
 ## Deploy to Cloudflare Pages
 
-**Git integration (current setup).** Workers & Pages > Create > Pages > Connect to Git > `KickstartRomania/afterglows`.
-- Production branch: `main`
-- Framework preset: None
-- Build command: leave empty
-- Build output directory: `public`
-- Root directory: leave as the repository root (so `functions/` is picked up)
+**Current setup: Worker with static assets (Workers Builds).** `wrangler.jsonc` serves `public/` as a static-assets Worker named `afterglows`. In the dashboard: Workers & Pages > Create application > From Git repository > `KickstartRomania/afterglows`, build command empty, deploy command `npx wrangler deploy`. Add `afterglows.eu` under the Worker's Settings > Domains & Routes.
+
+Note: `functions/api/signup.js` is a Pages Function and does not run on a Worker. To turn the D1 form back on, the endpoint has to move into a Worker script (`main` in `wrangler.jsonc`) with a D1 binding.
 
 Every push to `main` then deploys. Other branches get preview URLs.
 
