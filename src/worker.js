@@ -12,8 +12,9 @@
  * strict validation of every field. No IP addresses are stored.
  */
 
-const GIG_TYPES = ["Club", "Small event", "Private gig", "Other"];
-const SCREEN = ["Yes", "No", "Not sure"];
+const GIG_TYPES = ["Club", "Bar", "Small event", "Private party", "Festival", "Other"];
+const MUSIC_STYLES = ["House", "Techno", "Melodic / Progressive", "Drum & Bass", "Hip-hop / R&B", "Open format", "Other"];
+const CROWD_SIZES = ["Under 50", "50 to 200", "200 to 500", "500+"];
 const EMAIL_RE = /^[^\s@<>()]+@[^\s@<>()]+\.[^\s@<>()]{2,}$/;
 
 const json = (status, body) =>
@@ -38,7 +39,13 @@ async function readBody(request) {
   const type = request.headers.get("Content-Type") || "";
   if (type.includes("application/json")) return await request.json();
   if (type.includes("multipart/form-data") || type.includes("application/x-www-form-urlencoded")) {
-    return Object.fromEntries(await request.formData());
+    const form = await request.formData();
+    const out = {};
+    for (const key of new Set(form.keys())) {
+      const all = form.getAll(key).filter((v) => typeof v === "string");
+      out[key] = all.length > 1 ? all : all[0];
+    }
+    return out;
   }
   throw new Error("unsupported content type");
 }
@@ -77,29 +84,33 @@ async function newsletter(data, request, env) {
 }
 
 async function pilot(data, request, env) {
+  const styles = [].concat(data.music_style || []).map((v) => clean(v, 40));
   const row = {
     name: clean(data.name, 120),
-    contact: clean(data.contact, 200),
+    email: clean(data.email, 254).toLowerCase(),
+    social: clean(data.social, 300),
     city: clean(data.city, 80),
     gig_type: clean(data.gig_type, 40),
-    screen_available: clean(data.screen_available, 20),
-    upcoming_gig: clean(data.upcoming_gig, 10),
+    music_style: [...new Set(styles)].filter((v) => MUSIC_STYLES.includes(v)).join(", "),
+    crowd_size: clean(data.crowd_size, 20),
     visuals_today: clean(data.visuals_today, 500),
   };
-  const missing = ["name", "contact", "city", "gig_type", "screen_available"].filter((k) => !row[k]);
+
+  const missing = ["name", "city", "gig_type", "music_style"].filter((k) => !row[k]);
+  if (!row.email && !row.social) missing.push("email_or_social");
   if (data.consent !== "yes") missing.push("consent");
   if (missing.length) return json(400, { ok: false, error: "missing fields", fields: missing });
-  if (!GIG_TYPES.includes(row.gig_type) || !SCREEN.includes(row.screen_available)) {
+  if (row.email && !EMAIL_RE.test(row.email)) return json(400, { ok: false, error: "invalid email", fields: ["email"] });
+  if (!GIG_TYPES.includes(row.gig_type) || (row.crowd_size && !CROWD_SIZES.includes(row.crowd_size))) {
     return json(400, { ok: false, error: "invalid choice" });
   }
-  if (row.upcoming_gig && !/^\d{4}-\d{2}-\d{2}$/.test(row.upcoming_gig)) row.upcoming_gig = "";
 
   await env.DB.prepare(
-    `INSERT INTO pilot_signups (name, contact, city, gig_type, screen_available, upcoming_gig, visuals_today, source)
-     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)`
+    `INSERT INTO pilot_signups (name, email, social, city, gig_type, music_style, crowd_size, visuals_today, source)
+     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)`
   )
-    .bind(row.name, row.contact, row.city, row.gig_type, row.screen_available,
-          row.upcoming_gig || null, row.visuals_today || null, source(request))
+    .bind(row.name, row.email || null, row.social || null, row.city, row.gig_type, row.music_style,
+          row.crowd_size || null, row.visuals_today || null, source(request))
     .run();
   return json(201, { ok: true });
 }

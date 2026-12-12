@@ -49,7 +49,7 @@ Spam protection: same-origin check (the browser's `Origin` must be this site), a
 1. Storage & databases > D1 SQL database > Create database. Name `afterglows`. Under Location, pick a hint of Western Europe or Eastern Europe. Create.
 2. Open the database > Console. Paste all of `db/schema.sql` and run it. Tables `newsletter` and `pilot_signups` appear under Tables.
 3. On the database's overview page, copy the Database ID.
-4. Add the binding in `wrangler.jsonc` (not in the dashboard: Workers Builds deploys from this file, so a binding added only in the dashboard can be dropped on the next push):
+4. Add the binding in `wrangler.jsonc` (already done for the current database) (not in the dashboard: Workers Builds deploys from this file, so a binding added only in the dashboard can be dropped on the next push):
    ```jsonc
    "d1_databases": [{ "binding": "DB", "database_name": "afterglows", "database_id": "<the id>" }]
    ```

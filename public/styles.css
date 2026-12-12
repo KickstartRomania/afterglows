@@ -177,18 +177,21 @@ body[data-signup="pending"] .pending-note { display: inline-flex; }
 .field-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-md); }
 .field label, .field legend { font-size: var(--text-sm); font-weight: 600; padding: 0; }
 .optional { color: var(--color-ink-2); font-weight: 400; }
-.pilot-form input[type="text"], .pilot-form input[type="date"], .pilot-form select {
+.pilot-form input[type="text"], .pilot-form input[type="email"], .pilot-form select, .pilot-form textarea {
   width: 100%; min-height: 48px; padding: var(--space-sm);
   font: inherit; color: var(--color-ink); background: var(--color-paper-2);
   border: 1px solid var(--color-muted); border-radius: var(--radius-input);
   color-scheme: dark;
 }
-.pilot-form input:hover, .pilot-form select:hover { border-color: var(--color-ink-2); }
-.pilot-form input:focus-visible, .pilot-form select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.pilot-form textarea { resize: vertical; min-height: 6rem; }
+.field-hint { font-size: var(--text-sm); color: var(--color-ink-2); margin-top: calc(-1 * var(--space-xs)); }
+.pilot-form input:hover, .pilot-form select:hover, .pilot-form textarea:hover { border-color: var(--color-ink-2); }
+.pilot-form input:focus-visible, .pilot-form select:focus-visible, .pilot-form textarea:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
 .pilot-form input:disabled, .pilot-form select:disabled { opacity: 0.55; cursor: not-allowed; }
 .pilot-form [aria-invalid="true"] { border-color: var(--color-accent); }
 .choices { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); padding-top: var(--space-2xs); }
 .choices label { display: inline-flex; align-items: center; gap: var(--space-xs); font-weight: 400; cursor: pointer; min-height: 44px; }
+.pilot-form fieldset[aria-invalid="true"] legend { color: var(--color-error-ink); }
 .choices input { accent-color: var(--color-accent); width: 18px; height: 18px; margin: 0; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .form-error { color: var(--color-error-ink); font-size: var(--text-sm); }

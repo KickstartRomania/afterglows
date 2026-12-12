@@ -10,7 +10,9 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"]
-  }
-  // D1 binding goes here once the database exists (see README > Signups):
-  // "d1_databases": [{ "binding": "DB", "database_name": "afterglows", "database_id": "<id>" }]
+  },
+  // Signups database (D1, EU). Tables come from db/schema.sql; forms stay hidden until they exist.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "afterglows", "database_id": "171ba14b-7d8c-4780-aab8-f073b46813e2" }
+  ]
 }

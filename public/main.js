@@ -99,14 +99,41 @@
         var ok;
         if (el.type === "radio") ok = !!form.querySelector('[name="' + el.name + '"]:checked');
         else if (el.type === "checkbox") ok = el.checked;
-        else ok = el.value.trim() !== "" && (el.type !== "email" || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim()));
+        else ok = el.value.trim() !== "";
         if (el.type !== "radio") el.setAttribute("aria-invalid", ok ? "false" : "true");
         if (!ok && !invalid) invalid = el;
       });
+      // At least one of a group (e.g. email or social link) must be filled.
+      var groups = {};
+      Array.prototype.forEach.call(form.querySelectorAll("[data-one-of]"), function (el) {
+        (groups[el.getAttribute("data-one-of")] = groups[el.getAttribute("data-one-of")] || []).push(el);
+      });
+      Object.keys(groups).forEach(function (k) {
+        var filled = groups[k].some(function (el) { return el.value.trim() !== ""; });
+        groups[k].forEach(function (el) { el.setAttribute("aria-invalid", filled ? "false" : "true"); });
+        if (!filled && !invalid) invalid = groups[k][0];
+      });
+      // A checkbox group where at least one box must be ticked.
+      Array.prototype.forEach.call(form.querySelectorAll("fieldset[data-group-required]"), function (fs) {
+        var ok = !!fs.querySelector("input:checked");
+        fs.setAttribute("aria-invalid", ok ? "false" : "true");
+        if (!ok && !invalid) invalid = fs.querySelector("input");
+      });
+      // Any filled email field must look like an email.
+      Array.prototype.forEach.call(form.querySelectorAll('input[type="email"]'), function (el) {
+        var v = el.value.trim();
+        if (v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) {
+          el.setAttribute("aria-invalid", "true");
+          if (!invalid) invalid = el;
+        }
+      });
+
       if (invalid) {
         errorBox.textContent = invalid.type === "email" && invalid.value.trim()
           ? "Please check the email address."
-          : "Please fill in the required fields.";
+          : invalid.hasAttribute("data-one-of")
+            ? "Please give us an email or a social link."
+            : "Please fill in the required fields.";
         errorBox.hidden = false;
         invalid.focus();
         return;

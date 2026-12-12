@@ -144,41 +144,65 @@
           <!-- Shown when /api/status reports the pilot table is ready -->
           <form class="pilot-form" id="pilot-form" hidden novalidate>
             <div class="field">
-              <label for="f-name">Name</label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required>
-            </div>
-            <div class="field">
-              <label for="f-contact">Email or Instagram</label>
-              <input id="f-contact" name="contact" type="text" autocomplete="email" placeholder="you@example.com or @handle" required>
+              <label for="f-name">Name or DJ name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required>
             </div>
             <div class="field-row">
               <div class="field">
-                <label for="f-city">City</label>
-                <input id="f-city" name="city" type="text" autocomplete="address-level2" value="Bucharest" required>
+                <label for="f-email">Email</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" data-one-of="reach">
               </div>
               <div class="field">
-                <label for="f-gig">Type of gig</label>
+                <label for="f-social">Instagram or other link</label>
+                <input id="f-social" name="social" type="text" maxlength="300" placeholder="@handle or a link" data-one-of="reach">
+              </div>
+            </div>
+            <p class="field-hint" id="reach-hint">Give us an email, a social link, or both.</p>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-city">City</label>
+                <input id="f-city" name="city" type="text" autocomplete="address-level2" maxlength="80" value="Bucharest" required>
+              </div>
+              <div class="field">
+                <label for="f-gig">Where you usually play</label>
                 <select id="f-gig" name="gig_type" required>
                   <option value="">Choose one</option>
                   <option>Club</option>
+                  <option>Bar</option>
                   <option>Small event</option>
-                  <option>Private gig</option>
+                  <option>Private party</option>
+                  <option>Festival</option>
                   <option>Other</option>
                 </select>
               </div>
             </div>
-            <fieldset class="field">
-              <legend>Is a screen or projector available?</legend>
+            <fieldset class="field" data-group-required>
+              <legend>Music style <span class="optional">(pick all that apply)</span></legend>
               <div class="choices">
-                <label><input type="radio" name="screen_available" value="Yes" required> Yes</label>
-                <label><input type="radio" name="screen_available" value="No"> No</label>
-                <label><input type="radio" name="screen_available" value="Not sure"> Not sure</label>
+                <label><input type="checkbox" name="music_style" value="House"> House</label>
+                <label><input type="checkbox" name="music_style" value="Techno"> Techno</label>
+                <label><input type="checkbox" name="music_style" value="Melodic / Progressive"> Melodic / Progressive</label>
+                <label><input type="checkbox" name="music_style" value="Drum &amp; Bass"> Drum &amp; Bass</label>
+                <label><input type="checkbox" name="music_style" value="Hip-hop / R&amp;B"> Hip-hop / R&amp;B</label>
+                <label><input type="checkbox" name="music_style" value="Open format"> Open format</label>
+                <label><input type="checkbox" name="music_style" value="Other"> Other</label>
               </div>
             </fieldset>
             <div class="field">
-              <label for="f-date">Upcoming gig date <span class="optional">(optional)</span></label>
-              <input id="f-date" name="upcoming_gig" type="date">
+              <label for="f-crowd">Typical crowd size <span class="optional">(optional)</span></label>
+              <select id="f-crowd" name="crowd_size">
+                <option value="">Choose one</option>
+                <option>Under 50</option>
+                <option>50 to 200</option>
+                <option>200 to 500</option>
+                <option>500+</option>
+              </select>
             </div>
+            <div class="field">
+              <label for="f-visuals">How do you handle visuals today? <span class="optional">(optional)</span></label>
+              <textarea id="f-visuals" name="visuals_today" rows="3" maxlength="500" placeholder="No visuals, the venue runs them, a VJ, loops on a screen…"></textarea>
+            </div>
+            <label class="consent"><input type="checkbox" name="consent" value="yes" required> You can contact me about an interview or a pilot session.</label>
             <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
             <p class="form-error" role="alert" hidden></p>
             <button class="btn btn-primary btn-lg" type="submit">Join the pilot</button>
