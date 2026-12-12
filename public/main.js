@@ -168,7 +168,7 @@
       a.href = cfg.signupUrl;
       a.target = "_blank";
       a.rel = "noopener";
-      a.setAttribute("aria-label", "Join the pilot (opens the signup form in a new tab)");
+      a.setAttribute("aria-label", "Get free access (opens the signup form in a new tab)");
     });
   } else if (!api) {
     showPending();

@@ -24,6 +24,6 @@ window.AFTERGLOWS_CONFIG = {
   },
   signupApi: "/api",
   signupUrl: "",
-  contactEmail: "",
+  contactEmail: "hi@kickstartromania.com",
   privacyUrl: "/privacy",
 };
