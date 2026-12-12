@@ -62,11 +62,78 @@
   /* ---------- Signup ---------- */
   var joinLinks = $$("[data-join]");
   var pilot = $("#pilot");
-  var form = $("#pilot-form");
+  var pilotForm = $("#pilot-form");
   var linkBox = $(".pilot-link");
-  var success = $("#form-success");
-  var errorBox = $("#form-error");
   var pendingNote = $("#pending-note");
+  var updates = $("#updates");
+  var api = (cfg.signupApi || "").replace(/\/$/, "");
+  var smooth = function () { return matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"; };
+
+  function setJoinTarget(focusEl) {
+    joinLinks.forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        pilot.scrollIntoView({ behavior: smooth() });
+        setTimeout(function () { focusEl.focus({ preventScroll: true }); }, 400);
+      });
+    });
+  }
+
+  function showPending() {
+    body.setAttribute("data-signup", "pending");
+    pendingNote.setAttribute("tabindex", "-1");
+    setJoinTarget(pendingNote);
+  }
+
+  // Wires one form: client-side checks, then POST. Thanks shows only after a 2xx reply.
+  function wireForm(form, endpoint, successEl, idleLabel) {
+    var errorBox = form.querySelector(".form-error");
+    var btn = form.querySelector('button[type="submit"]');
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      errorBox.hidden = true;
+
+      var invalid = null;
+      Array.prototype.forEach.call(form.querySelectorAll("[required]"), function (el) {
+        var ok;
+        if (el.type === "radio") ok = !!form.querySelector('[name="' + el.name + '"]:checked');
+        else if (el.type === "checkbox") ok = el.checked;
+        else ok = el.value.trim() !== "" && (el.type !== "email" || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim()));
+        if (el.type !== "radio") el.setAttribute("aria-invalid", ok ? "false" : "true");
+        if (!ok && !invalid) invalid = el;
+      });
+      if (invalid) {
+        errorBox.textContent = invalid.type === "email" && invalid.value.trim()
+          ? "Please check the email address."
+          : "Please fill in the required fields.";
+        errorBox.hidden = false;
+        invalid.focus();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.setAttribute("aria-busy", "true");
+      btn.textContent = "Sending…";
+
+      fetch(endpoint, {
+        method: "POST",
+        headers: { "Accept": "application/json" },
+        body: new FormData(form),
+      }).then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        form.hidden = true;
+        successEl.hidden = false;
+        successEl.focus();
+      }).catch(function () {
+        errorBox.textContent = "Something went wrong and your details were not sent. Please try again.";
+        errorBox.hidden = false;
+        btn.disabled = false;
+        btn.removeAttribute("aria-busy");
+        btn.textContent = idleLabel;
+      });
+    });
+  }
 
   if (cfg.signupUrl && isHttpUrl(cfg.signupUrl)) {
     body.setAttribute("data-signup", "link");
@@ -76,82 +143,32 @@
       a.rel = "noopener";
       a.setAttribute("aria-label", "Join the pilot (opens the signup form in a new tab)");
     });
-  } else if (cfg.signupEndpoint && isHttpUrl(cfg.signupEndpoint)) {
-    body.setAttribute("data-signup", "form");
-    linkBox.hidden = true;
-    form.hidden = false;
+  } else if (!api) {
+    showPending();
+  }
 
-    if (cfg.turnstileSiteKey) {
-      var ts = document.createElement("div");
-      ts.className = "cf-turnstile";
-      ts.setAttribute("data-sitekey", cfg.turnstileSiteKey);
-      ts.setAttribute("data-theme", "dark");
-      form.insertBefore(ts, errorBox);
-      var tsScript = document.createElement("script");
-      tsScript.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
-      tsScript.async = true;
-      tsScript.defer = true;
-      document.head.appendChild(tsScript);
-    }
-    joinLinks.forEach(function (a) {
-      a.addEventListener("click", function (e) {
-        e.preventDefault();
-        pilot.scrollIntoView({ behavior: "smooth" });
-        setTimeout(function () { $("#f-name").focus({ preventScroll: true }); }, 400);
+  if (api) {
+    // Ask the Worker which forms have storage ready. Until D1 is bound, both stay hidden.
+    fetch(api + "/status", { headers: { "Accept": "application/json" } })
+      .then(function (res) { return res.ok ? res.json() : {}; })
+      .catch(function () { return {}; })
+      .then(function (ready) {
+        if (!(cfg.signupUrl && isHttpUrl(cfg.signupUrl))) {
+          if (ready.pilot) {
+            body.setAttribute("data-signup", "form");
+            linkBox.hidden = true;
+            pilotForm.hidden = false;
+            setJoinTarget(pilotForm.querySelector("input, select, textarea"));
+            wireForm(pilotForm, api + "/pilot", $("#form-success"), "Join the pilot");
+          } else {
+            showPending();
+          }
+        }
+        if (ready.newsletter && updates) {
+          updates.hidden = false;
+          wireForm($("#updates-form"), api + "/newsletter", $("#updates-success"), "Subscribe");
+        }
       });
-    });
-
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      errorBox.hidden = true;
-
-      var invalid = null;
-      $$("#pilot-form [required]").forEach(function (el) {
-        var ok = el.type === "radio" ? !!form.querySelector('[name="' + el.name + '"]:checked') : el.value.trim() !== "";
-        if (el.type !== "radio") el.setAttribute("aria-invalid", ok ? "false" : "true");
-        if (!ok && !invalid) invalid = el;
-      });
-      if (invalid) {
-        errorBox.textContent = "Please fill in the required fields.";
-        errorBox.hidden = false;
-        invalid.focus();
-        return;
-      }
-      if (form._gotcha && form._gotcha.value) return;
-
-      var btn = form.querySelector('button[type="submit"]');
-      btn.disabled = true;
-      btn.textContent = "Sending…";
-
-      fetch(cfg.signupEndpoint, {
-        method: "POST",
-        headers: { "Accept": "application/json" },
-        body: new FormData(form),
-      }).then(function (res) {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        form.hidden = true;
-        success.hidden = false;
-        success.focus();
-      }).catch(function () {
-        errorBox.textContent = "Something went wrong and your details were not sent. Please try again.";
-        errorBox.hidden = false;
-        btn.disabled = false;
-        btn.textContent = "Join the pilot";
-        if (window.turnstile && cfg.turnstileSiteKey) window.turnstile.reset();
-      });
-    });
-  } else {
-    // Preview mode: no destination configured yet.
-    body.setAttribute("data-signup", "pending");
-    if (window.console) console.warn("[Afterglows] Signup is not configured. Set signupUrl or signupEndpoint in config.js before launch.");
-    joinLinks.forEach(function (a) {
-      a.addEventListener("click", function (e) {
-        e.preventDefault();
-        pilot.scrollIntoView({ behavior: "smooth" });
-        pendingNote.setAttribute("tabindex", "-1");
-        setTimeout(function () { pendingNote.focus({ preventScroll: true }); }, 400);
-      });
-    });
   }
 
   /* ---------- Footer links ---------- */

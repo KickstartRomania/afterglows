@@ -132,7 +132,7 @@
         </div>
 
         <div class="pilot-action">
-          <!-- Shown when config.signupUrl is set, or in preview mode -->
+          <!-- Shown until the pilot form has storage ready, or when config.signupUrl is set -->
           <div class="pilot-link">
             <a class="btn btn-primary btn-lg" href="#pilot" id="pilot-button" data-join>Join the pilot</a>
             <p class="pending-note" id="pending-note" role="status">
@@ -141,7 +141,7 @@
             </p>
           </div>
 
-          <!-- Shown when config.signupEndpoint is set -->
+          <!-- Shown when /api/status reports the pilot table is ready -->
           <form class="pilot-form" id="pilot-form" hidden novalidate>
             <div class="field">
               <label for="f-name">Name</label>
@@ -180,11 +180,32 @@
               <input id="f-date" name="upcoming_gig" type="date">
             </div>
             <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <p class="form-error" id="form-error" role="alert" hidden></p>
+            <p class="form-error" role="alert" hidden></p>
             <button class="btn btn-primary btn-lg" type="submit">Join the pilot</button>
           </form>
 
           <p class="form-success" id="form-success" role="status" tabindex="-1" hidden>Thanks. We’ll be in touch about the pilot.</p>
+        </div>
+      </div>
+    </section>
+    <section class="updates" id="updates" aria-labelledby="updates-title" hidden>
+      <div class="container updates-grid">
+        <div class="updates-intro">
+          <h2 id="updates-title">Get updates</h2>
+          <p class="updates-lead">Occasional email about new scenes and the pilot.</p>
+        </div>
+        <div class="updates-action">
+          <form class="updates-form" id="updates-form" novalidate>
+            <div class="updates-row">
+              <label class="visually-hidden" for="n-email">Email</label>
+              <input id="n-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+              <button class="btn btn-primary" type="submit">Subscribe</button>
+            </div>
+            <label class="consent"><input type="checkbox" name="consent" value="yes" required> Email me Afterglows updates. I can unsubscribe at any time.</label>
+            <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="form-error" role="alert" hidden></p>
+          </form>
+          <p class="updates-success" id="updates-success" role="status" tabindex="-1" hidden>Thanks. You’re on the list.</p>
         </div>
       </div>
     </section>
