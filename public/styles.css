@@ -281,3 +281,89 @@ body[data-signup="pending"] .pending-note { display: inline-flex; }
   .updates-row { flex-direction: column; }
   .updates-row .btn { align-self: flex-start; }
 }
+
+/* ===== City redesign (2026-12): the site wears the City demo. Night indigo, mint-to-violet light, vermilion only for actions ===== */
+body { background:
+  radial-gradient(120% 60% at 50% -10%, color-mix(in oklab, var(--city-grape) 35%, transparent), transparent 60%),
+  var(--color-paper); }
+.site-header .header-inner { background: var(--gradient-city) 50% 100% / calc(100% - 2 * var(--gutter)) 1px no-repeat; }
+.site-header .header-inner::after { content: none; }
+
+/* Ambient loops: muted, decorative, started by main.js only when allowed and on screen */
+.ambient { width: 100%; height: 100%; object-fit: cover; display: block; background: var(--color-paper-2); }
+
+/* Hero: the corridor loop is the field */
+.media-frame { width: 100%; height: clamp(300px, calc(100svh - 360px), 680px); box-shadow: 0 0 0 1px color-mix(in oklab, var(--city-mint) 18%, transparent), 0 40px 120px -40px color-mix(in oklab, var(--city-mint) 45%, transparent); }
+.media-frame::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent 55%, color-mix(in oklab, var(--color-paper) 55%, transparent) 100%); }
+.media-label { z-index: 2; backdrop-filter: blur(6px); }
+body[data-demo="video"] .media-label { display: block; }
+.hero h1 { text-shadow: 0 0 42px color-mix(in oklab, var(--city-mint) 35%, transparent); }
+
+/* Headings get the demo's sweep as a short hairline */
+.city-text h2::after, .how h2::after, .pilot-intro h2::after {
+  content: ""; display: block; width: 88px; height: 3px; margin-top: var(--space-md); border-radius: 2px; background: var(--gradient-city);
+}
+
+/* City section: the boulevard loop with a play button for the full demo */
+.city-crop { position: relative; aspect-ratio: 4 / 5; box-shadow: 0 0 0 1px color-mix(in oklab, var(--city-orchid) 25%, transparent), 0 40px 120px -50px color-mix(in oklab, var(--city-orchid) 60%, transparent); }
+.city-crop .media-label { top: auto; bottom: var(--space-md); right: auto; left: var(--space-md); }
+.city-crop .video-start { z-index: 1; }
+.moment { border-left: 0; padding-left: var(--space-lg); position: relative; }
+.moment::before { content: ""; position: absolute; left: 0; top: 2px; bottom: 2px; width: 2px; border-radius: 2px; background: linear-gradient(180deg, var(--city-mint), var(--city-orchid)); }
+
+/* One scene, three moods */
+.moods { padding-block: 0 var(--section-gap-s); }
+.mood-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
+.mood-strip figure { margin: 0; display: grid; gap: var(--space-sm); }
+.mood-strip img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-card); outline: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent); outline-offset: -1px; }
+.mood-strip figcaption { font-size: var(--text-sm); color: var(--color-ink-2); display: flex; gap: var(--space-sm); }
+.mood-strip figcaption span { color: var(--city-mint); font-variant-numeric: tabular-nums; }
+
+/* From sound to screen: three cards, each with a frame of the scene */
+.how { background:
+  linear-gradient(180deg, transparent, color-mix(in oklab, var(--color-paper-3) 70%, transparent)), var(--color-paper-2);
+  border-block: 1px solid var(--color-rule); }
+.how h2 { grid-column: 1 / -1; }
+.steps { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
+.steps li { grid-template-columns: 2.25rem minmax(0, 1fr); align-content: start; }
+.steps li::before { grid-row: 2 / span 2; color: var(--city-mint); }
+.step-media { grid-column: 1 / -1; grid-row: 1; margin-bottom: var(--space-md); aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-card); background: var(--color-paper-3); outline: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent); outline-offset: -1px; }
+.step-media img, .step-media video { width: 100%; height: 100%; object-fit: cover; }
+.steps h3 { font-size: var(--text-2xl); }
+.steps p { font-size: var(--text-md); }
+
+/* Pilot: the calm overhead skyline behind the form */
+.pilot { position: relative; isolation: isolate; overflow: hidden; }
+.pilot::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(90deg, var(--color-paper) 0%, color-mix(in oklab, var(--color-paper) 82%, transparent) 45%, color-mix(in oklab, var(--color-paper) 70%, transparent) 100%),
+    linear-gradient(180deg, var(--color-paper) 0%, transparent 25%, transparent 75%, var(--color-paper) 100%),
+    url("/media/09-skyline-overhead-1600.webp") 70% 50% / cover no-repeat; }
+.pilot-action { background: color-mix(in oklab, var(--color-paper-2) 88%, transparent); backdrop-filter: blur(10px);
+  border: 1px solid var(--color-rule); border-radius: 8px; padding: var(--space-xl); }
+.pilot-form input[type="text"], .pilot-form input[type="email"], .pilot-form select, .pilot-form textarea, .updates-row input { background: var(--color-paper); border-color: #4A3D80; }
+.pilot-facts > div { border-top-color: var(--color-rule); }
+.updates-grid, .footer-inner { background: var(--gradient-city) 50% 0 / calc(100% - 2 * var(--gutter)) 1px no-repeat; }
+
+/* Full demo player */
+.player { width: min(1280px, 94vw); padding: 0; border: 1px solid var(--color-rule); border-radius: 8px; background: var(--color-paper); color: var(--color-ink); overflow: hidden; }
+.player::backdrop { background: rgb(5 3 14 / 0.86); backdrop-filter: blur(4px); }
+.player-bar { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); padding: var(--space-sm) var(--space-md); border-bottom: 1px solid var(--color-rule); }
+.player-title { font: 800 var(--text-lg)/1 var(--font-display); }
+.player-close { font: 600 var(--text-sm)/1 var(--font-body); color: var(--color-ink); background: transparent; border: 1px solid var(--color-rule); border-radius: var(--radius-pill); padding: var(--space-xs) var(--space-md); cursor: pointer; }
+.player-close:hover { border-color: var(--color-ink-2); }
+.player-video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+
+@media (max-width: 60rem) {
+  .steps { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
+  .city-crop { aspect-ratio: 16 / 10; }
+  .pilot::before { background:
+    linear-gradient(180deg, var(--color-paper) 0%, color-mix(in oklab, var(--color-paper) 80%, transparent) 30%, color-mix(in oklab, var(--color-paper) 92%, transparent) 100%),
+    url("/media/09-skyline-overhead-800.webp") 50% 0 / cover no-repeat; }
+}
+@media (max-width: 40rem) {
+  .mood-strip { grid-template-columns: minmax(0, 1fr); }
+  .pilot-action { padding: var(--space-lg) var(--space-md); }
+  .media-frame { height: auto; aspect-ratio: 4 / 5; }
+}
