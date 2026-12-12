@@ -24,7 +24,7 @@ window.AFTERGLOWS_CONFIG = {
     poster: "/assets/city-concept.jpg",
   },
   signupUrl: "",
-  signupEndpoint: "/api/signup",
+  signupEndpoint: "", // "/api/signup" turns on the D1 form once the DB binding exists
   turnstileSiteKey: "",
   contactEmail: "",
   privacyUrl: "",
