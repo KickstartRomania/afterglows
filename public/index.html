@@ -38,131 +38,165 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="/" aria-label="Afterglows home">
-        <img src="/assets/afterglows-logo.png" alt="Afterglows" width="500" height="167">
-      </a>
+    <div class="container header-inner">
       <nav class="primary-nav" aria-label="Main">
         <a href="#demo">Demo</a>
         <a href="#how-it-works">How it works</a>
       </nav>
+      <a class="brand" href="/" aria-label="Afterglows home">
+        <img src="/assets/afterglows-logo.png" alt="Afterglows" width="500" height="167">
+      </a>
       <a class="btn btn-outline" href="#pilot" data-join>Join the pilot</a>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title"><span>Live visuals</span> <span>that follow</span> <span>your set.</span></h1>
-        <p class="lede">Real-time 3D scenes that react to the music you play.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#pilot" data-join>Join the pilot</a>
-          <a class="btn btn-text" href="#demo" id="demo-cta"><svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13L14 8z"/></svg><span>See the City scene</span></a>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-media" id="demo" tabindex="-1" aria-labelledby="demo-title">
+          <figure class="media-frame">
+            <img class="media-still" src="/assets/city-concept.jpg"
+                 srcset="/assets/city-concept-640.jpg 640w, /assets/city-concept.jpg 993w"
+                 sizes="(min-width: 1440px) 1312px, 100vw"
+                 width="993" height="619" fetchpriority="high"
+                 alt="Concept still of the City scene: neon-lit towers and a raised bridge above dark water, glowing red through the haze.">
+            <figcaption class="media-label">City concept preview</figcaption>
+          </figure>
+        </div>
+        <div class="hero-copy">
+          <h1 id="hero-title">Live visuals that follow your set.</h1>
+          <div class="hero-side">
+            <p class="lead">Real-time 3D scenes that react to the music you play.</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#pilot" data-join>Join the pilot</a>
+              <a class="btn btn-text" href="#demo" id="demo-cta"><svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13L14 8z"/></svg><span>See the City scene</span></a>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="hero-media" id="demo" tabindex="-1" aria-labelledby="demo-title">
-        <figure class="media-frame">
-          <img class="media-still" src="/assets/city-concept.jpg"
-               srcset="/assets/city-concept-640.jpg 640w, /assets/city-concept.jpg 993w"
-               sizes="(min-width: 960px) 58vw, 100vw"
-               width="993" height="619"
-               alt="Concept still of the City scene: neon-lit towers and a raised bridge above dark water, glowing red through the haze.">
-          <figcaption class="media-label">City concept preview</figcaption>
+    <section class="city" aria-labelledby="demo-title">
+      <div class="container city-grid">
+        <figure class="city-crop">
+          <img src="/assets/city-concept.jpg" srcset="/assets/city-concept-640.jpg 640w, /assets/city-concept.jpg 993w"
+               sizes="(min-width: 60rem) 45vw, 100vw" width="993" height="619" loading="lazy"
+               alt="Close crop of the City scene: the raised bridge over the waterfront, red light on the water.">
         </figure>
-        <div class="demo-copy">
+        <div class="city-text">
           <h2 id="demo-title">See the City scene</h2>
-          <p>Fly through a neon city that changes with the set. During a breakdown, the camera heads toward the waterfront. When the drop hits, the city lights up in a wave.</p>
+          <p class="lead">Fly through a neon city that changes with the set.</p>
+          <dl class="moments">
+            <div class="moment">
+              <dt>During a breakdown</dt>
+              <dd>The camera heads toward the waterfront.</dd>
+            </div>
+            <div class="moment">
+              <dt>When the drop hits</dt>
+              <dd>The city lights up in a wave.</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <section class="how wrap" id="how-it-works" aria-labelledby="how-title" tabindex="-1">
-      <h2 id="how-title">From sound to screen</h2>
-      <ol class="steps">
-        <li>
-          <h3>Capture live audio</h3>
-          <p>Choose your Mac’s system audio or a microphone.</p>
-        </li>
-        <li>
-          <h3>React to the beat</h3>
-          <p>Afterglows listens for beats, build-ups, breakdowns, and drops. The scene responds in real time.</p>
-        </li>
-        <li>
-          <h3>Send to a screen</h3>
-          <p>Run the visuals fullscreen on a connected display.</p>
-        </li>
-      </ol>
+    <section class="how" id="how-it-works" aria-labelledby="how-title" tabindex="-1">
+      <div class="container how-grid">
+        <h2 id="how-title">From sound to screen</h2>
+        <ol class="steps">
+          <li>
+            <h3>Capture live audio</h3>
+            <p>Choose your Mac’s system audio or a microphone.</p>
+          </li>
+          <li>
+            <h3>React to the beat</h3>
+            <p>Afterglows listens for beats, build-ups, breakdowns, and drops. The scene responds in real time.</p>
+          </li>
+          <li>
+            <h3>Send to a screen</h3>
+            <p>Run the visuals fullscreen on a connected display.</p>
+          </li>
+        </ol>
+      </div>
     </section>
 
-    <section class="pilot wrap" id="pilot" aria-labelledby="pilot-title" tabindex="-1">
-      <div class="pilot-intro">
-        <h2 id="pilot-title">Try Afterglows with your set.</h2>
-        <p>We’re looking for DJs in Bucharest who play clubs, small events, or private gigs. Tell us how you handle visuals today and where you’d want to try Afterglows. We’ll use your contact details to follow up about an interview or a pilot session.</p>
-      </div>
-
-      <div class="pilot-action">
-        <!-- Shown when config.signupUrl is set, or in preview mode -->
-        <div class="pilot-link">
-          <a class="btn btn-primary btn-lg" href="#pilot" id="pilot-button" data-join>Join the pilot</a>
-          <p class="pending-note" id="pending-note" role="status">
-            <span class="dot" aria-hidden="true"></span>
-            Pilot signup is being set up. Check back soon.
-          </p>
+    <section class="pilot" id="pilot" aria-labelledby="pilot-title" tabindex="-1">
+      <div class="container pilot-grid">
+        <div class="pilot-intro">
+          <h2 id="pilot-title">Try Afterglows with your set.</h2>
+          <dl class="pilot-facts">
+            <div><dt>Who</dt><dd>We’re looking for DJs in Bucharest who play clubs, small events, or private gigs.</dd></div>
+            <div><dt>What we ask</dt><dd>Tell us how you handle visuals today and where you’d want to try Afterglows.</dd></div>
+            <div><dt>What happens next</dt><dd>We’ll use your contact details to follow up about an interview or a pilot session.</dd></div>
+          </dl>
         </div>
 
-        <!-- Shown when config.signupEndpoint is set -->
-        <form class="pilot-form" id="pilot-form" hidden novalidate>
-          <div class="field">
-            <label for="f-name">Name</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required>
+        <div class="pilot-action">
+          <!-- Shown when config.signupUrl is set, or in preview mode -->
+          <div class="pilot-link">
+            <a class="btn btn-primary btn-lg" href="#pilot" id="pilot-button" data-join>Join the pilot</a>
+            <p class="pending-note" id="pending-note" role="status">
+              <span class="dot" aria-hidden="true"></span>
+              Pilot signup is being set up. Check back soon.
+            </p>
           </div>
-          <div class="field">
-            <label for="f-contact">Email or Instagram</label>
-            <input id="f-contact" name="contact" type="text" autocomplete="email" placeholder="you@example.com or @handle" required>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="f-city">City</label>
-              <input id="f-city" name="city" type="text" autocomplete="address-level2" value="Bucharest" required>
-            </div>
-            <div class="field">
-              <label for="f-gig">Type of gig</label>
-              <select id="f-gig" name="gig_type" required>
-                <option value="">Choose one</option>
-                <option>Club</option>
-                <option>Small event</option>
-                <option>Private gig</option>
-                <option>Other</option>
-              </select>
-            </div>
-          </div>
-          <fieldset class="field">
-            <legend>Is a screen or projector available?</legend>
-            <div class="choices">
-              <label><input type="radio" name="screen_available" value="Yes" required> Yes</label>
-              <label><input type="radio" name="screen_available" value="No"> No</label>
-              <label><input type="radio" name="screen_available" value="Not sure"> Not sure</label>
-            </div>
-          </fieldset>
-          <div class="field">
-            <label for="f-date">Upcoming gig date <span class="optional">(optional)</span></label>
-            <input id="f-date" name="upcoming_gig" type="date">
-          </div>
-          <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <p class="form-error" id="form-error" role="alert" hidden></p>
-          <button class="btn btn-primary btn-lg" type="submit">Join the pilot</button>
-        </form>
 
-        <p class="form-success" id="form-success" role="status" tabindex="-1" hidden>Thanks. We’ll be in touch about the pilot.</p>
+          <!-- Shown when config.signupEndpoint is set -->
+          <form class="pilot-form" id="pilot-form" hidden novalidate>
+            <div class="field">
+              <label for="f-name">Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-contact">Email or Instagram</label>
+              <input id="f-contact" name="contact" type="text" autocomplete="email" placeholder="you@example.com or @handle" required>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-city">City</label>
+                <input id="f-city" name="city" type="text" autocomplete="address-level2" value="Bucharest" required>
+              </div>
+              <div class="field">
+                <label for="f-gig">Type of gig</label>
+                <select id="f-gig" name="gig_type" required>
+                  <option value="">Choose one</option>
+                  <option>Club</option>
+                  <option>Small event</option>
+                  <option>Private gig</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+            <fieldset class="field">
+              <legend>Is a screen or projector available?</legend>
+              <div class="choices">
+                <label><input type="radio" name="screen_available" value="Yes" required> Yes</label>
+                <label><input type="radio" name="screen_available" value="No"> No</label>
+                <label><input type="radio" name="screen_available" value="Not sure"> Not sure</label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="f-date">Upcoming gig date <span class="optional">(optional)</span></label>
+              <input id="f-date" name="upcoming_gig" type="date">
+            </div>
+            <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+            <button class="btn btn-primary btn-lg" type="submit">Join the pilot</button>
+          </form>
+
+          <p class="form-success" id="form-success" role="status" tabindex="-1" hidden>Thanks. We’ll be in touch about the pilot.</p>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p><strong>Afterglows</strong> <span aria-hidden="true">·</span> Live visuals for DJ sets</p>
-      <p class="footer-links" id="footer-links"></p>
+    <div class="container footer-inner">
+      <a class="footer-mark" href="/" aria-label="Afterglows home"><img src="/assets/afterglows-logo.png" alt="Afterglows" width="500" height="167" loading="lazy"></a>
+      <div class="footer-meta">
+        <p class="footer-line">Live visuals for DJ sets</p>
+        <p class="footer-links" id="footer-links"></p>
+      </div>
     </div>
   </footer>
 </body>
