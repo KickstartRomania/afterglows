@@ -68,7 +68,7 @@ h1, h2, h3 { line-height: 0.95; }
   background: linear-gradient(var(--color-rule), var(--color-rule)) 50% 100% / calc(100% - 2 * var(--gutter)) 1px no-repeat;
 }
 .brand { display: block; line-height: 0; justify-self: center; }
-.brand img { width: clamp(150px, 17vw, 236px); }
+.brand img { width: clamp(150px, 16vw, 230px); height: auto; }
 .primary-nav { display: flex; gap: var(--space-xl); justify-self: start; }
 .primary-nav a {
   font-weight: 400; font-size: var(--text-md); text-decoration: none; padding: var(--space-xs) 0;
@@ -251,7 +251,7 @@ body[data-signup="pending"] .pending-note { display: inline-flex; }
   background: linear-gradient(var(--color-rule), var(--color-rule)) 50% 0 / calc(100% - 2 * var(--gutter)) 1px no-repeat;
 }
 .footer-mark { display: block; line-height: 0; }
-.footer-mark img { width: clamp(180px, 20vw, 280px); }
+.footer-mark img { width: clamp(180px, 19vw, 260px); height: auto; }
 .footer-meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: var(--space-xs) var(--space-xl); padding-bottom: var(--space-xs); }
 .footer-line { color: var(--color-ink-2); }
 .footer-links { display: flex; flex-wrap: wrap; gap: var(--space-lg); }
