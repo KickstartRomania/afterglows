@@ -12,7 +12,8 @@ A static landing page with no build step. Everything that gets deployed is in `p
 | `main.js` | Demo player, signup modes, footer links |
 | `../src/worker.js` | Worker: serves `public/` and saves signups to D1 |
 | `../db/schema.sql` | D1 table definition |
-| `assets/` | Logo, City concept still, favicon and icons, social image, self-hosted fonts (Inter and Barlow Condensed, OFL) |
+| `assets/` | Logo (`afterglow-logo.svg`), favicon and icons, social image, self-hosted fonts (Inter and Rubik, OFL) |
+| `media/` | Nibiru walk loops, stills and the full 60 s demo |
 | `_headers` | Security and cache headers for the static files |
 
 ## Preview locally
@@ -27,9 +28,8 @@ Or with Cloudflare's tooling, from `public/`: `npx wrangler pages dev .`
 
 ## Swap the demo
 
-In `config.js` set `demo.video` to the MP4 or WebM URL of the cleared City footage (a file in `assets/` works too, such as `/assets/city.mp4`).
-The hero then shows a poster with a play button, the secondary CTA becomes **Watch the demo**, and the video plays with controls on click.
-Leave it `""` to keep the **City concept preview** still.
+In `config.js` set `demo.video` to the full demo's MP4 (now `/media/nibiru-demo-1080p.mp4`) and `demo.poster` to its poster.
+"See the Nibiru scene" and the play button then open it in a player with sound. Leave it `""` to hide the player.
 
 ## Signups (Worker + Cloudflare D1)
 

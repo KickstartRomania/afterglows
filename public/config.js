@@ -2,7 +2,7 @@
  * Afterglows site settings. Edit this file only to swap the demo or signup.
  *
  * DEMO
- *   video:  The full 60 s City demo with sound, opened by "See the City scene" in a player.
+ *   video:  The full 60 s Nibiru demo with sound, opened by "See the Nibiru scene" in a player.
  *           A same-site path (/media/...) or a full URL (e.g. an R2 bucket). Leave "" to hide the player.
  *   poster: Image shown in the player before playback.
  *
@@ -20,8 +20,8 @@
  */
 window.AFTERGLOWS_CONFIG = {
   demo: {
-    video: "/media/city-demo-1080p.mp4",
-    poster: "/media/city-demo-poster.jpg",
+    video: "/media/nibiru-demo-1080p.mp4",
+    poster: "/media/nibiru-demo-poster.jpg",
   },
   signupApi: "/api",
   signupUrl: "",

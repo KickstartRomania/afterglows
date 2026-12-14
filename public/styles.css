@@ -1,17 +1,20 @@
-/* Hallmark · shape: narrative workflow (draw ab4ecd dealt Catalogue; swapped: one scene, not an inventory) · genre: atmospheric · theme: brand · redesign: full · draw: ab4ecd · job: join · copy: verbatim
- * paper: oklch(14.1% 0.006 69) · accent: oklch(61.9% 0.208 31) · display: Barlow Condensed 800 · body: Inter 400/600 · hero: Ledge · nav: masthead · footer: mast · signature: the City still as a wide field with the headline resting at its foot
- * axes: dark/display-condensed/warm · posture: restrained · contrast: pass · fold: pass · imagery: the user's City concept still, no library photos · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S3 R4 V4 · weakest: S (only one real picture), so the City section is set in type at display size instead of a second frame */
-/* Hallmark · waive 72 · 48px button box, 8px block padding, 1px border · Barlow Condensed caps sit high in the line box, so the pilot buttons read centred */
-@import url("./tokens.css?v=city3");
-@import url("./base.css?v=city3");
+/* Afterglows · Nibiru restyle (2026-12-14): the site wears the afterglow logo (violet record, mint wordmark) and the Nibiru walk demo.
+ * Display: Rubik 700/800 (rounded, echoes the wordmark) · body: Inter 400/600 · mint is the one action colour, violet for focus and accents. */
+@import url("./tokens.css?v=nibiru1");
+@import url("./base.css?v=nibiru1");
 
-/* ===== Fonts (self-hosted, OFL): Barlow Condensed 800, Inter 400 and 600 ===== */
-@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 800; font-display: swap;
-  src: url("/assets/fonts/barlow-condensed-latin-800-normal.woff2") format("woff2");
+/* ===== Fonts (self-hosted, OFL): Rubik 700 and 800, Inter 400 and 600 ===== */
+@font-face { font-family: "Rubik"; font-style: normal; font-weight: 800; font-display: swap;
+  src: url("/assets/fonts/rubik-latin-800-normal.woff2") format("woff2");
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 800; font-display: swap;
-  src: url("/assets/fonts/barlow-condensed-latin-ext-800-normal.woff2") format("woff2");
+@font-face { font-family: "Rubik"; font-style: normal; font-weight: 800; font-display: swap;
+  src: url("/assets/fonts/rubik-latin-ext-800-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Rubik"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("/assets/fonts/rubik-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Rubik"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("/assets/fonts/rubik-latin-ext-700-normal.woff2") format("woff2");
   unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap;
   src: url("/assets/fonts/inter-latin-400-normal.woff2") format("woff2");
@@ -29,7 +32,7 @@
 /* ===== Page base ===== */
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-h1, h2, h3 { line-height: 0.95; }
+h1, h2, h3 { line-height: 1; letter-spacing: var(--tracking-display); }
 [tabindex="-1"]:focus { outline: none; }
 .wrap { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
 
@@ -44,7 +47,7 @@ h1, h2, h3 { line-height: 0.95; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
   min-height: 48px; padding: var(--space-xs) var(--space-lg);
-  font: 800 var(--text-xl)/1 var(--font-display); letter-spacing: 0;
+  font: 700 var(--text-lg)/1 var(--font-display); letter-spacing: 0;
   text-decoration: none; white-space: nowrap; border-radius: var(--radius-input); border: 2px solid transparent;
   cursor: pointer;
   transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
@@ -53,7 +56,7 @@ h1, h2, h3 { line-height: 0.95; }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
 .btn[aria-busy="true"] { cursor: progress; }
 .btn-primary { background: var(--color-accent); color: var(--color-accent-ink); }
-.btn-primary:hover { background: var(--color-accent-hover); }
+.btn-primary:hover { background: var(--color-accent-hover); box-shadow: 0 0 28px -6px color-mix(in oklab, var(--glow-mint) 70%, transparent); }
 .btn-outline { border-color: var(--color-accent); color: var(--color-accent); background: transparent; }
 .btn-outline:hover { background: var(--color-accent); color: var(--color-accent-ink); }
 .btn-text { padding-inline: var(--space-xs); color: var(--color-ink); }
@@ -113,7 +116,7 @@ body[data-demo="video"] .media-label { display: none; }
 }
 .hero h1 {
   grid-column: 1 / span 7; max-width: none;
-  font-size: clamp(3.25rem, 6.4vw, 6.25rem); line-height: 0.92; letter-spacing: -0.01em;
+  font-size: clamp(2.75rem, 5.4vw, 5.25rem); line-height: 0.98; letter-spacing: -0.025em;
 }
 .hero-side { grid-column: 8 / -1; display: grid; gap: var(--space-lg); padding-bottom: var(--space-2xs); }
 .hero .lead { color: var(--color-ink); max-width: 30ch; }
@@ -121,15 +124,15 @@ body[data-demo="video"] .media-label { display: none; }
 
 /* ===== The City scene: a closer crop of the still beside what it does ===== */
 .rule-top { background: linear-gradient(var(--color-rule), var(--color-rule)) 50% 0 / calc(100% - 2 * var(--gutter)) 1px no-repeat; }
-.city { padding-block: var(--section-gap-s) var(--section-gap); }
-.city-grid {
+.scene { padding-block: var(--section-gap-s) var(--section-gap); }
+.scene-grid {
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl);
   align-items: center;
 }
-.city-crop { grid-column: 1 / span 6; margin: 0; aspect-ratio: 4 / 5; max-height: 640px; width: 100%; overflow: hidden; border-radius: var(--radius-card); background: var(--color-paper-2); }
-.city-crop img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; transform: scale(1.35); transform-origin: 50% 60%; outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; }
-.city-text { grid-column: 8 / -1; display: grid; gap: var(--space-lg); }
-.city-text .lead { color: var(--color-ink-2); }
+.scene-crop { grid-column: 1 / span 6; margin: 0; aspect-ratio: 4 / 5; max-height: 640px; width: 100%; overflow: hidden; border-radius: var(--radius-card); background: var(--color-paper-2); }
+.scene-crop img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; transform: scale(1.35); transform-origin: 50% 60%; outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; }
+.scene-text { grid-column: 8 / -1; display: grid; gap: var(--space-lg); }
+.scene-text .lead { color: var(--color-ink-2); }
 .moments { margin: var(--space-lg) 0 0; display: grid; gap: var(--space-xl); }
 .moment { display: grid; gap: var(--space-xs); padding-left: var(--space-lg); border-left: 2px solid var(--color-accent); }
 .moment dt { font: 800 var(--text-2xl)/1 var(--font-display); letter-spacing: -0.01em; }
@@ -262,8 +265,8 @@ body[data-signup="pending"] .pending-note { display: inline-flex; }
 @media (max-width: 60rem) {
   .hero-copy { row-gap: var(--space-lg); }
   .hero h1, .hero-side { grid-column: 1 / -1; }
-  .city-crop, .city-text { grid-column: 1 / -1; }
-  .city-crop { aspect-ratio: 4 / 3; }
+  .scene-crop, .scene-text { grid-column: 1 / -1; }
+  .scene-crop { aspect-ratio: 4 / 3; }
   .how h2, .steps { grid-column: 1 / -1; }
   .pilot-intro, .pilot-action { grid-column: 1 / -1; }
   .pilot-intro h2 { max-width: none; }
@@ -282,35 +285,35 @@ body[data-signup="pending"] .pending-note { display: inline-flex; }
   .updates-row .btn { align-self: flex-start; }
 }
 
-/* ===== City redesign (2026-12): the site wears the City demo. Night indigo, mint-to-violet light, vermilion only for actions ===== */
+/* ===== Nibiru look: night navy, mint-to-violet light from the logo, mint for actions ===== */
 body { background:
-  radial-gradient(120% 60% at 50% -10%, color-mix(in oklab, var(--city-grape) 35%, transparent), transparent 60%),
+  radial-gradient(120% 60% at 50% -10%, color-mix(in oklab, var(--glow-navy) 35%, transparent), transparent 60%),
   var(--color-paper); }
-.site-header .header-inner { background: var(--gradient-city) 50% 100% / calc(100% - 2 * var(--gutter)) 1px no-repeat; }
+.site-header .header-inner { background: var(--gradient-glow) 50% 100% / calc(100% - 2 * var(--gutter)) 1px no-repeat; }
 .site-header .header-inner::after { content: none; }
 
 /* Ambient loops: muted, decorative, started by main.js only when allowed and on screen */
 .ambient { width: 100%; height: 100%; object-fit: cover; display: block; background: var(--color-paper-2); }
 
 /* Hero: the corridor loop is the field */
-.media-frame { width: 100%; height: clamp(300px, calc(100svh - 360px), 680px); box-shadow: 0 0 0 1px color-mix(in oklab, var(--city-mint) 18%, transparent), 0 40px 120px -40px color-mix(in oklab, var(--city-mint) 45%, transparent); }
+.media-frame { width: 100%; height: clamp(300px, calc(100svh - 360px), 680px); box-shadow: 0 0 0 1px color-mix(in oklab, var(--glow-ice) 22%, transparent), 0 40px 120px -40px color-mix(in oklab, var(--glow-violet) 55%, transparent); }
 .media-frame::after { content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, transparent 55%, color-mix(in oklab, var(--color-paper) 55%, transparent) 100%); }
 .media-label { z-index: 2; backdrop-filter: blur(6px); }
 body[data-demo="video"] .media-label { display: block; }
-.hero h1 { text-shadow: 0 0 42px color-mix(in oklab, var(--city-mint) 35%, transparent); }
+.hero h1 { text-shadow: 0 0 42px color-mix(in oklab, var(--glow-mint) 35%, transparent); }
 
 /* Headings get the demo's sweep as a short hairline */
-.city-text h2::after, .how h2::after, .why h2::after, .pilot-intro h2::after {
-  content: ""; display: block; width: 88px; height: 3px; margin-top: var(--space-md); border-radius: 2px; background: var(--gradient-city);
+.scene-text h2::after, .how h2::after, .why h2::after, .pilot-intro h2::after {
+  content: ""; display: block; width: 88px; height: 3px; margin-top: var(--space-md); border-radius: 2px; background: var(--gradient-glow);
 }
 
 /* City section: the boulevard loop with a play button for the full demo */
-.city-crop { position: relative; aspect-ratio: 4 / 5; box-shadow: 0 0 0 1px color-mix(in oklab, var(--city-orchid) 25%, transparent), 0 40px 120px -50px color-mix(in oklab, var(--city-orchid) 60%, transparent); }
-.city-crop .media-label { top: auto; bottom: var(--space-md); right: auto; left: var(--space-md); }
-.city-crop .video-start { z-index: 1; }
+.scene-crop { position: relative; aspect-ratio: 4 / 5; box-shadow: 0 0 0 1px color-mix(in oklab, var(--glow-violet) 25%, transparent), 0 40px 120px -50px color-mix(in oklab, var(--glow-violet) 60%, transparent); }
+.scene-crop .media-label { top: auto; bottom: var(--space-md); right: auto; left: var(--space-md); }
+.scene-crop .video-start { z-index: 1; }
 .moment { border-left: 0; padding-left: var(--space-lg); position: relative; }
-.moment::before { content: ""; position: absolute; left: 0; top: 2px; bottom: 2px; width: 2px; border-radius: 2px; background: linear-gradient(180deg, var(--city-mint), var(--city-orchid)); }
+.moment::before { content: ""; position: absolute; left: 0; top: 2px; bottom: 2px; width: 2px; border-radius: 2px; background: linear-gradient(180deg, var(--glow-mint), var(--glow-violet)); }
 
 /* One scene, three moods */
 .moods { padding-block: 0 var(--section-gap-s); }
@@ -318,7 +321,7 @@ body[data-demo="video"] .media-label { display: block; }
 .mood-strip figure { margin: 0; display: grid; gap: var(--space-sm); }
 .mood-strip img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-card); outline: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent); outline-offset: -1px; }
 .mood-strip figcaption { font-size: var(--text-sm); color: var(--color-ink-2); display: flex; gap: var(--space-sm); }
-.mood-strip figcaption span { color: var(--city-mint); font-variant-numeric: tabular-nums; }
+.mood-strip figcaption span { color: var(--glow-mint); font-variant-numeric: tabular-nums; }
 
 /* From sound to screen: three cards, each with a frame of the scene */
 .how { background:
@@ -327,7 +330,7 @@ body[data-demo="video"] .media-label { display: block; }
 .how h2 { grid-column: 1 / -1; }
 .steps { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
 .steps li { grid-template-columns: 2.25rem minmax(0, 1fr); align-content: start; }
-.steps li::before { grid-row: 2 / span 2; color: var(--city-mint); }
+.steps li::before { grid-row: 2 / span 2; color: var(--glow-mint); }
 .step-media { grid-column: 1 / -1; grid-row: 1; margin-bottom: var(--space-md); aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-card); background: var(--color-paper-3); outline: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent); outline-offset: -1px; }
 .step-media img, .step-media video { width: 100%; height: 100%; object-fit: cover; }
 .steps h3 { font-size: var(--text-2xl); }
@@ -339,16 +342,16 @@ body[data-demo="video"] .media-label { display: block; }
   background:
     linear-gradient(90deg, var(--color-paper) 0%, color-mix(in oklab, var(--color-paper) 82%, transparent) 45%, color-mix(in oklab, var(--color-paper) 70%, transparent) 100%),
     linear-gradient(180deg, var(--color-paper) 0%, transparent 25%, transparent 75%, var(--color-paper) 100%),
-    url("/media/09-skyline-overhead-1600.webp") 70% 50% / cover no-repeat; }
+    url("/media/07-palm-walk-1600.webp") 70% 50% / cover no-repeat; }
 .pilot-action { background: color-mix(in oklab, var(--color-paper-2) 88%, transparent); backdrop-filter: blur(10px);
   border: 1px solid var(--color-rule); border-radius: 8px; padding: var(--space-xl); }
-.pilot-form input[type="text"], .pilot-form input[type="email"], .pilot-form select, .pilot-form textarea, .updates-row input { background: var(--color-paper); border-color: #4A3D80; }
+.pilot-form input[type="text"], .pilot-form input[type="email"], .pilot-form select, .pilot-form textarea, .updates-row input { background: var(--color-paper); border-color: #3E4290; }
 .pilot-facts > div { border-top-color: var(--color-rule); }
-.updates-grid, .footer-inner { background: var(--gradient-city) 50% 0 / calc(100% - 2 * var(--gutter)) 1px no-repeat; }
+.updates-grid, .footer-inner { background: var(--gradient-glow) 50% 0 / calc(100% - 2 * var(--gutter)) 1px no-repeat; }
 
 /* Full demo player */
 .player { width: min(1280px, 94vw); padding: 0; border: 1px solid var(--color-rule); border-radius: 8px; background: var(--color-paper); color: var(--color-ink); overflow: hidden; }
-.player::backdrop { background: rgb(5 3 14 / 0.86); backdrop-filter: blur(4px); }
+.player::backdrop { background: rgb(4 5 16 / 0.86); backdrop-filter: blur(4px); }
 .player-bar { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); padding: var(--space-sm) var(--space-md); border-bottom: 1px solid var(--color-rule); }
 .player-title { font: 800 var(--text-lg)/1 var(--font-display); }
 .player-close { font: 600 var(--text-sm)/1 var(--font-body); color: var(--color-ink); background: transparent; border: 1px solid var(--color-rule); border-radius: var(--radius-pill); padding: var(--space-xs) var(--space-md); cursor: pointer; }
@@ -357,10 +360,10 @@ body[data-demo="video"] .media-label { display: block; }
 
 @media (max-width: 60rem) {
   .steps { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
-  .city-crop { aspect-ratio: 16 / 10; }
+  .scene-crop { aspect-ratio: 16 / 10; }
   .pilot::before { background:
     linear-gradient(180deg, var(--color-paper) 0%, color-mix(in oklab, var(--color-paper) 80%, transparent) 30%, color-mix(in oklab, var(--color-paper) 92%, transparent) 100%),
-    url("/media/09-skyline-overhead-800.webp") 50% 0 / cover no-repeat; }
+    url("/media/07-palm-walk-800.webp") 60% 0 / cover no-repeat; }
 }
 @media (max-width: 40rem) {
   .mood-strip { grid-template-columns: minmax(0, 1fr); }
@@ -368,14 +371,9 @@ body[data-demo="video"] .media-label { display: block; }
   .media-frame { height: auto; aspect-ratio: 4 / 5; }
 }
 
-/* Hero headline: two speed-line cuts through the lowercase, like the cuts in the logo wordmark.
-   Positions are per line (line-height 0.92em): Barlow Condensed's x-height sits 0.336–0.857em down the line box,
-   and the logo cuts it at about 32–38% and 59–64%. */
-.hero h1 {
-  --cut: transparent; text-shadow: none;
-  -webkit-mask-image: repeating-linear-gradient(180deg, #000 0 0.5em, var(--cut) 0.5em 0.536em, #000 0.536em 0.64em, var(--cut) 0.64em 0.676em, #000 0.676em 0.92em);
-          mask-image: repeating-linear-gradient(180deg, #000 0 0.5em, var(--cut) 0.5em 0.536em, #000 0.536em 0.64em, var(--cut) 0.64em 0.676em, #000 0.676em 0.92em);
-}
+/* Hero headline: the wordmark's mint, lit softly from behind like the planet */
+.hero h1 { text-shadow: 0 0 48px color-mix(in oklab, var(--glow-violet) 40%, transparent); }
+.hero h1 em { font-style: normal; color: var(--glow-mint); }
 
 /* Pitch copy: four stages, a "real room" list, a status strip */
 .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -386,9 +384,9 @@ body[data-demo="video"] .media-label { display: block; }
 .why-list { grid-column: 6 / -1; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); }
 .why-list .moment dd { font-size: var(--text-md); }
 .status { padding-block: 0 var(--section-gap-s); }
-.stats { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); padding-top: var(--space-xl); background: var(--gradient-city) 0 0 / 100% 1px no-repeat; }
+.stats { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); padding-top: var(--space-xl); background: var(--gradient-glow) 0 0 / 100% 1px no-repeat; }
 .stats > div { display: grid; gap: var(--space-xs); align-content: start; }
-.stats dt { font: 800 var(--text-3xl)/1 var(--font-display); color: var(--city-mint); }
+.stats dt { font: 800 var(--text-3xl)/1 var(--font-display); color: var(--glow-mint); }
 .stats dd { margin: 0; color: var(--color-ink-2); max-width: 28ch; }
 @media (max-width: 60rem) {
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); }
